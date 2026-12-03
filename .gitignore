@@ -1,0 +1,71 @@
+# ============================================================
+#  .gitignore - mon-annuaire (projet WAMP PHP)
+# ============================================================
+
+# ---------- Logs / fichiers du script de sync ----------
+sync-log.txt
+*.log
+logs/
+*.tmp
+
+# ---------- Uploads utilisateurs ----------
+# On garde la structure des dossiers, pas les fichiers uploadés
+uploads/logos/*
+!uploads/logos/.gitkeep
+uploads/images/*
+!uploads/images/.gitkeep
+uploads/*
+!uploads/logos/
+!uploads/images/
+
+# ---------- Configuration locale / secrets ----------
+.env
+.env.*
+!.env.example
+includes/config.local.php
+includes/config.php.local
+config.local.php
+
+# ---------- Base de données / dumps ----------
+*.sql.bak
+*.sql.gz
+dump.sql
+backup*.sql
+
+# ---------- Fichiers WAMP / Apache ----------
+.htaccess.local
+*.pid
+*.swp
+*.swo
+
+# ---------- Dépendances (si un jour tu en ajoutes) ----------
+node_modules/
+vendor/
+composer.lock
+
+# ---------- Cache / temporaires ----------
+cache/
+tmp/
+temp/
+*.cache
+*.bak
+*~
+
+# ---------- IDE / éditeurs ----------
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+
+# ---------- OS ----------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*
+
+# ---------- Fichiers de build ----------
+dist/
+build/
+*.zip
