@@ -207,7 +207,7 @@ $recentListings = $listing->getAll(6, 0, 'active');
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script>
+    <script nonce="<?= htmlspecialchars(CSP_NONCE, ENT_QUOTES, 'UTF-8') ?>">
         (function() {
             // ============================================
             // CONFIGURATION
@@ -225,7 +225,7 @@ $recentListings = $listing->getAll(6, 0, 'active');
                                     'count' => $category->countListings($cat['id'], 'active'),
                                     'lien'  => SITE_URL . 'categorie.php?slug=' . $cat['slug']
                                 ];
-                            }, $categories)) ?>;
+                            }, $categories), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
 
             if (donnees.length === 0) return;
 
@@ -249,12 +249,21 @@ $recentListings = $listing->getAll(6, 0, 'active');
                     carte.addEventListener('click', (e) => {
                         if (Math.abs(lastX - startX) > 5) e.preventDefault();
                     });
-                    carte.innerHTML = `
-                <i class="bi ${data.icone} rouleau-icone"></i>
-                <h5 class="rouleau-titre">${data.titre}</h5>
-                <p class="rouleau-texte">${data.texte}</p>
-                <span class="rouleau-badge">${data.count} entreprise${data.count > 1 ? 's' : ''}</span>
-            `;
+                    const icone = document.createElement('i');
+                    icone.className = `bi ${data.icone} rouleau-icone`;
+                    const titre = document.createElement('h5');
+                    titre.className = 'rouleau-titre';
+                    titre.textContent = data.titre;
+                    const texte = document.createElement('p');
+                    texte.className = 'rouleau-texte';
+                    texte.textContent = data.texte;
+                    const badge = document.createElement('span');
+                    badge.className = 'rouleau-badge';
+                    badge.textContent = `${data.count} entreprise${data.count > 1 ? 's' : ''}`;
+                    carte.appendChild(icone);
+                    carte.appendChild(titre);
+                    carte.appendChild(texte);
+                    carte.appendChild(badge);
                     piste.appendChild(carte);
                 });
             }

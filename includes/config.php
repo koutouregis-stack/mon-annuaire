@@ -40,6 +40,12 @@ define('SESSION_NAME', 'annuaire_session');
 $debugSetting = getenv('APP_DEBUG');
 define('DEBUG_MODE', $debugSetting === false ? ($localConfig['APP_DEBUG'] ?? false) : $debugSetting === '1');
 
+define('CSP_NONCE', base64_encode(random_bytes(18)));
+header('Content-Security-Policy: default-src \'self\'; base-uri \'self\'; object-src \'none\'; frame-ancestors \'none\'; form-action \'self\'; img-src \'self\' data: https:; font-src \'self\' data: https://cdn.jsdelivr.net; style-src \'self\' \'unsafe-inline\' https://cdn.jsdelivr.net; script-src \'self\' https://cdn.jsdelivr.net \'nonce-' . CSP_NONCE . '\'; connect-src \'self\'');
+header('X-Frame-Options: DENY');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+
 // --- Initialisation de la session ---
 session_name(SESSION_NAME);
 if (session_status() === PHP_SESSION_NONE) {

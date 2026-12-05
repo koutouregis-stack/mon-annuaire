@@ -158,7 +158,7 @@ $pendingListings = $listing->getAll(5, 0, 'pending');
                                     </a>
                                     <form method="POST"
                                         action="<?= SITE_URL ?>admin/supprimer.php?id=<?= $listing['id'] ?>&type=entreprise"
-                                        class="d-inline" onsubmit="return confirm('Supprimer ?')">
+                                        class="d-inline" data-confirm="Supprimer ?">
                                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
                                         <button type="submit" class="btn btn-danger btn-sm">
                                             <i class="bi bi-trash"></i>
@@ -176,6 +176,7 @@ $pendingListings = $listing->getAll(5, 0, 'pending');
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="<?= SITE_URL ?>assets/js/security.js"></script>
 </body>
 
 </html>

@@ -139,7 +139,7 @@ $categories = $category->getMainCategories();
                                                         <i class="bi bi-pencil"></i>
                                                     </a>
                                                     <form method="POST" action="supprimer.php?id=<?= $cat['id'] ?>&type=categorie"
-                                                        class="d-inline" onsubmit="return confirm('Supprimer cette catégorie ?')">
+                                                        class="d-inline" data-confirm="Supprimer cette catégorie ?">
                                                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
                                                         <button type="submit" class="btn btn-danger btn-sm">
                                                             <i class="bi bi-trash"></i>
@@ -159,6 +159,7 @@ $categories = $category->getMainCategories();
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="<?= SITE_URL ?>assets/js/security.js"></script>
 </body>
 
 </html>

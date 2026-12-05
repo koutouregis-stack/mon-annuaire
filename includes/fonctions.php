@@ -170,10 +170,9 @@ function uploadFile($file, $target_dir, $allowed_types = ['jpg', 'jpeg', 'png', 
  */
 function getCategoryIcon($icon)
 {
-    if (empty($icon)) {
-        return 'bi-building';
-    }
-    return $icon;
+    return is_string($icon) && preg_match('/\Abi-[a-z0-9-]+\z/', $icon)
+        ? $icon
+        : 'bi-building';
 }
 
 /**
