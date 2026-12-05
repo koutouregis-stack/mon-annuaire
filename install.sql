@@ -102,6 +102,7 @@ CREATE TABLE users (
     email VARCHAR(100) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
     full_name VARCHAR(100),
+    phone VARCHAR(50),
     role ENUM('admin', 'editor', 'contributor') DEFAULT 'editor',
     is_active BOOLEAN DEFAULT TRUE,
     last_login DATETIME,
@@ -110,6 +111,10 @@ CREATE TABLE users (
     INDEX idx_username (username),
     INDEX idx_email (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE listings
+    ADD CONSTRAINT fk_listings_created_by
+    FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL;
 
 -- ============================================
 -- TABLE DES SESSIONS (OPTIONNEL)
@@ -152,7 +157,8 @@ INSERT INTO categories (name, slug, description, icon) VALUES
 ('Éducation & Formation', 'education-formation', 'Écoles, universités et centres de formation', 'bi-mortarboard'),
 ('Commerce & Distribution', 'commerce-distribution', 'Commerces, boutiques et distributeurs', 'bi-cart'),
 ('Transport & Logistique', 'transport-logistique', 'Transport de personnes et de marchandises', 'bi-truck'),
-('Télécommunications & IT', 'telecommunications-it', 'Internet, téléphonie et services informatiques', 'bi-wifi');
+('Télécommunications & IT', 'telecommunications-it', 'Internet, téléphonie et services informatiques', 'bi-wifi'),
+('Banques & Assurance', 'banques-assurance', 'Banques, microfinance et assurances', 'bi-bank');
 
 -- ============================================
 -- INSERTION DE L'UTILISATEUR ADMIN
@@ -162,7 +168,7 @@ INSERT INTO users (username, email, password, full_name, role)
 VALUES (
     'admin', 
     'admin@annuaire.bf', 
-    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+    '$2y$12$QBJSjQhL4pnoTv62Pr0Ka.Pv175zo/31UpBBBXQtxibDBd.X98qKG',
     'Administrateur',
     'admin'
 );
@@ -172,7 +178,7 @@ VALUES (
 -- ============================================
 INSERT INTO listings (name, slug, description, website_url, email, phone, address, city, category_id, status, is_featured) VALUES
 ('Orange Burkina', 'orange-burkina', 'Opérateur de télécommunications au Burkina Faso', 'https://www.orange.bf', 'contact@orange.bf', '+226 70 00 00 00', 'Avenue de la Grande Mosquée', 'Ouagadougou', 10, 'active', TRUE),
-('Ecobank Burkina', 'ecobank-burkina', 'Banque panafricaine présente au Burkina Faso', 'https://www.ecobank.com/bf', 'contact@ecobank.bf', '+226 80 00 00 00', 'Boulevard du 11 Décembre', 'Ouagadougou', 7, 'active', TRUE),
+('Ecobank Burkina', 'ecobank-burkina', 'Banque panafricaine présente au Burkina Faso', 'https://www.ecobank.com/bf', 'contact@ecobank.bf', '+226 80 00 00 00', 'Boulevard du 11 Décembre', 'Ouagadougou', 11, 'active', TRUE),
 ('Faso TV', 'faso-tv', 'Chaîne de télévision burkinabè', 'https://www.fasotv.bf', 'info@fasotv.bf', '+226 50 00 00 00', 'Avenue du Président Thomas Sankara', 'Ouagadougou', 2, 'active', FALSE),
 ('Burkina24', 'burkina24', 'Portail d\'information en ligne', 'https://www.burkina24.com', 'contact@burkina24.com', '+226 25 00 00 00', 'Quartier Dapoya', 'Ouagadougou', 2, 'active', FALSE),
 ('Air Burkina', 'air-burkina', 'Compagnie aérienne nationale', 'https://www.air-burkina.com', 'contact@air-burkina.com', '+226 40 00 00 00', 'Aéroport International de Ouagadougou', 'Ouagadougou', 9, 'active', TRUE);
