@@ -9,6 +9,7 @@ $error = '';
 $success = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    requireValidCsrfToken();
     $username = clean($_POST['username'] ?? '');
     $email = clean($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
@@ -26,8 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "L'email n'est pas valide.";
     } elseif (empty($password)) {
         $error = "Le mot de passe est obligatoire.";
-    } elseif (strlen($password) < 6) {
-        $error = "Le mot de passe doit contenir au moins 6 caractères.";
+    } elseif (strlen($password) < 12) {
+        $error = "Le mot de passe doit contenir au moins 12 caractères.";
     } elseif ($password !== $confirm_password) {
         $error = "Les mots de passe ne correspondent pas.";
     } elseif (empty($full_name)) {
@@ -112,6 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <?php endif; ?>
 
                             <form method="POST" action="">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
                                 <div class="mb-3">
                                     <label for="full_name" class="form-label fw-bold">Nom complet <span
                                             class="text-danger">*</span></label>
@@ -145,7 +147,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <label for="password" class="form-label fw-bold">Mot de passe <span
                                             class="text-danger">*</span></label>
                                     <input type="password" class="form-control" id="password" name="password" required>
-                                    <small class="text-muted">Minimum 6 caractères</small>
+                                    <small class="text-muted">Minimum 12 caractères</small>
                                 </div>
 
                                 <div class="mb-3">

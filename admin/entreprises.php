@@ -141,11 +141,13 @@ if ($status === 'all') {
                                             <a href="modifier.php?id=<?= $listing['id'] ?>" class="btn btn-primary btn-sm">
                                                 <i class="bi bi-pencil"></i>
                                             </a>
-                                            <a href="supprimer.php?id=<?= $listing['id'] ?>&type=entreprise"
-                                                class="btn btn-danger btn-sm"
-                                                onclick="return confirm('Supprimer cette entreprise ?')">
-                                                <i class="bi bi-trash"></i>
-                                            </a>
+                                            <form method="POST" action="supprimer.php?id=<?= $listing['id'] ?>&type=entreprise"
+                                                class="d-inline" onsubmit="return confirm('Supprimer cette entreprise ?')">
+                                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
+                                                <button type="submit" class="btn btn-danger btn-sm">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

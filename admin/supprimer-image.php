@@ -1,10 +1,17 @@
 <?php
 require_once '../includes/config.php';
 
-// Vérifier si l'utilisateur est connecté
-if (!isLoggedIn()) {
+if (!isLoggedIn() || !isAdmin()) {
     redirect('login.php');
 }
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    header('Allow: POST');
+    exit('Méthode non autorisée.');
+}
+
+requireValidCsrfToken();
 
 $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 $type = isset($_GET['type']) ? clean($_GET['type']) : 'logo';

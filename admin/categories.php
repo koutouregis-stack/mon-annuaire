@@ -9,6 +9,7 @@ $category = new Category();
 $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+    requireValidCsrfToken();
     if ($_POST['action'] === 'add') {
         $name = clean($_POST['name']);
         $slug = slugify($name);
@@ -87,6 +88,7 @@ $categories = $category->getMainCategories();
                     </div>
                     <div class="card-body">
                         <form method="POST" action="">
+                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
                             <input type="hidden" name="action" value="add">
                             <div class="mb-3">
                                 <label for="name" class="form-label fw-bold">Nom</label>
@@ -136,11 +138,13 @@ $categories = $category->getMainCategories();
                                                         class="btn btn-primary btn-sm">
                                                         <i class="bi bi-pencil"></i>
                                                     </a>
-                                                    <a href="supprimer.php?id=<?= $cat['id'] ?>&type=categorie"
-                                                        class="btn btn-danger btn-sm"
-                                                        onclick="return confirm('Supprimer cette catégorie ?')">
-                                                        <i class="bi bi-trash"></i>
-                                                    </a>
+                                                    <form method="POST" action="supprimer.php?id=<?= $cat['id'] ?>&type=categorie"
+                                                        class="d-inline" onsubmit="return confirm('Supprimer cette catégorie ?')">
+                                                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
+                                                        <button type="submit" class="btn btn-danger btn-sm">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    </form>
                                                 </div>
                                             </div>
                                         </div>

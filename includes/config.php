@@ -4,10 +4,16 @@
 // ============================================
 
 // --- Configuration de la base de données ---
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'annuaire_bf');
-define('DB_USER', 'root');
-define('DB_PASS', '123456');
+$localConfigFile = __DIR__ . '/config.local.php';
+$localConfig = is_file($localConfigFile) ? require $localConfigFile : [];
+if (!is_array($localConfig)) {
+    throw new UnexpectedValueException('includes/config.local.php doit retourner un tableau.');
+}
+
+define('DB_HOST', getenv('DB_HOST') ?: ($localConfig['DB_HOST'] ?? 'localhost'));
+define('DB_NAME', getenv('DB_NAME') ?: ($localConfig['DB_NAME'] ?? 'annuaire_bf'));
+define('DB_USER', getenv('DB_USER') ?: ($localConfig['DB_USER'] ?? 'root'));
+define('DB_PASS', getenv('DB_PASS') ?: ($localConfig['DB_PASS'] ?? ''));
 
 // --- Configuration du site ---
 define('SITE_NAME', 'Annuaire Burkina');
@@ -28,15 +34,25 @@ define('ALLOWED_MIME_TYPES', ['image/jpeg', 'image/png', 'image/gif', 'image/web
 define('ITEMS_PER_PAGE', 12);
 
 // --- Configuration de la sécurité ---
-define('SALT', 'change_this_to_a_random_string_123456789');
 define('SESSION_NAME', 'annuaire_session');
 
 // --- Mode de débogage ---
-define('DEBUG_MODE', true);
+$debugSetting = getenv('APP_DEBUG');
+define('DEBUG_MODE', $debugSetting === false ? ($localConfig['APP_DEBUG'] ?? false) : $debugSetting === '1');
 
 // --- Initialisation de la session ---
 session_name(SESSION_NAME);
 if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.cookie_httponly', '1');
+    ini_set('session.cookie_samesite', 'Lax');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
     session_start();
 }
 

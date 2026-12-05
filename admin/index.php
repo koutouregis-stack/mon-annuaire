@@ -156,10 +156,14 @@ $pendingListings = $listing->getAll(5, 0, 'pending');
                                         class="btn btn-success btn-sm">
                                         <i class="bi bi-check2"></i> Valider
                                     </a>
-                                    <a href="<?= SITE_URL ?>admin/supprimer.php?id=<?= $listing['id'] ?>&type=entreprise"
-                                        class="btn btn-danger btn-sm" onclick="return confirm('Supprimer ?')">
-                                        <i class="bi bi-trash"></i>
-                                    </a>
+                                    <form method="POST"
+                                        action="<?= SITE_URL ?>admin/supprimer.php?id=<?= $listing['id'] ?>&type=entreprise"
+                                        class="d-inline" onsubmit="return confirm('Supprimer ?')">
+                                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
                             <?php endforeach; ?>

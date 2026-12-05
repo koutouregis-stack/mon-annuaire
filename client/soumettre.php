@@ -21,6 +21,7 @@ $uploaded_logo = null;
 $existing_listing = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    requireValidCsrfToken();
     $name = clean($_POST['name'] ?? '');
     $description = clean($_POST['description'] ?? '');
     $website = clean($_POST['website'] ?? '');
@@ -224,6 +225,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <hr>
 
                                 <form method="POST" action="" enctype="multipart/form-data">
+                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
                                     <h5 class="mb-3"><i class="bi bi-building text-success"></i> Informations générales</h5>
 
                                     <div class="row">

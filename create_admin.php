@@ -1,18 +1,47 @@
 <?php
-require_once 'includes/config.php';
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
 
-// Supprimer l'ancien admin
-$pdo->exec("DELETE FROM users WHERE username = 'admin'");
+require_once __DIR__ . '/includes/config.php';
 
-// Créer un nouvel admin
-$password = 'admin123';
-$hash = password_hash($password, PASSWORD_DEFAULT);
+$username = getenv('INITIAL_ADMIN_USERNAME');
+$email = getenv('INITIAL_ADMIN_EMAIL');
+$password = getenv('INITIAL_ADMIN_PASSWORD');
 
-$sql = "INSERT INTO users (username, email, password, full_name, role) 
-        VALUES ('admin', 'admin@annuaire.bf', :password, 'Administrateur', 'admin')";
-$stmt = $pdo->prepare($sql);
-$stmt->execute([':password' => $hash]);
+if (!$username || !$email || !$password) {
+    fwrite(STDERR, "Définissez INITIAL_ADMIN_USERNAME, INITIAL_ADMIN_EMAIL et INITIAL_ADMIN_PASSWORD.\n");
+    exit(1);
+}
 
-echo "✅ Admin créé avec succès !<br>";
-echo "🔑 Identifiants : <strong>admin</strong> / <strong>admin123</strong><br>";
-echo "<a href='admin/login.php'>Se connecter</a>";
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 12) {
+    fwrite(STDERR, "Email invalide ou mot de passe de moins de 12 caractères.\n");
+    exit(1);
+}
+
+$admins = $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'admin'")->fetchColumn();
+if ($admins > 0) {
+    fwrite(STDERR, "Un compte administrateur existe déjà.\n");
+    exit(1);
+}
+
+$check = $pdo->prepare('SELECT id FROM users WHERE username = :username OR email = :email');
+$check->execute([':username' => $username, ':email' => $email]);
+if ($check->fetch()) {
+    fwrite(STDERR, "Ce nom d'utilisateur ou cette adresse email est déjà utilisé.\n");
+    exit(1);
+}
+
+$stmt = $pdo->prepare(
+    "INSERT INTO users (username, email, password, full_name, role, is_active)
+     VALUES (:username, :email, :password, :full_name, 'admin', 1)"
+);
+$stmt->execute([
+    ':username' => $username,
+    ':email' => $email,
+    ':password' => password_hash($password, PASSWORD_DEFAULT),
+    ':full_name' => $username
+]);
+
+fwrite(STDOUT, "Compte administrateur créé.\n");

@@ -18,6 +18,7 @@ $user = new User();
 $userData = $user->getById($_SESSION['user_id']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    requireValidCsrfToken();
     $full_name = clean($_POST['full_name'] ?? '');
     $email = clean($_POST['email'] ?? '');
     $phone = clean($_POST['phone'] ?? '');
@@ -30,8 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "L'email n'est pas valide.";
     } elseif (!empty($new_password) && $new_password !== $confirm_password) {
         $error = "Les mots de passe ne correspondent pas.";
-    } elseif (!empty($new_password) && strlen($new_password) < 6) {
-        $error = "Le mot de passe doit contenir au moins 6 caractères.";
+    } elseif (!empty($new_password) && strlen($new_password) < 12) {
+        $error = "Le mot de passe doit contenir au moins 12 caractères.";
     } else {
         try {
             $sql = "UPDATE users SET full_name = :full_name, email = :email, phone = :phone";
@@ -138,6 +139,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="card border-0 shadow-sm">
                         <div class="card-body p-4">
                             <form method="POST" action="">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
                                 <div class="mb-3">
                                     <label for="username" class="form-label fw-bold">Nom d'utilisateur</label>
                                     <input type="text" class="form-control" id="username"
@@ -166,7 +168,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                                 <hr>
                                 <h6>Changer de mot de passe</h6>
-                                <p class="text-muted small">Laissez vide si vous ne voulez pas le modifier.</p>
+                                <p class="text-muted small">12 caractères minimum ; laissez vide pour conserver le mot de passe actuel.</p>
 
                                 <div class="mb-3">
                                     <label for="new_password" class="form-label">Nouveau mot de passe</label>
@@ -205,7 +207,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-
-</html>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js

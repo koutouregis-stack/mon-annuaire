@@ -19,6 +19,7 @@ if ($type === 'categorie') {
     $message = '';
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        requireValidCsrfToken();
         $name = clean($_POST['name'] ?? '');
         $slug = slugify($name);
         $description = clean($_POST['description'] ?? '');
@@ -91,6 +92,7 @@ if ($type === 'categorie') {
                     <div class="card border-0 shadow-sm">
                         <div class="card-body">
                             <form method="POST" action="">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
                                 <div class="mb-3">
                                     <label for="name" class="form-label fw-bold">Nom</label>
                                     <input type="text" class="form-control" id="name" name="name" required
@@ -134,6 +136,7 @@ $message = '';
 $uploaded_logo = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    requireValidCsrfToken();
     if (isset($_FILES['logo']) && $_FILES['logo']['error'] !== UPLOAD_ERR_NO_FILE) {
         $upload = uploadImage($_FILES['logo'], LOGOS_DIR);
         if ($upload['success']) {
@@ -230,6 +233,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?= $message ?>
 
         <form method="POST" action="" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
             <div class="row g-4">
                 <div class="col-md-8">
                     <div class="card border-0 shadow-sm">

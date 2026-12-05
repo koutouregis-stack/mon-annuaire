@@ -10,12 +10,13 @@ class User
 
     public function login($username, $password)
     {
-        // Requête simple SANS paramètres nommés
-        $sql = "SELECT * FROM users WHERE username = '$username' OR email = '$username'";
-        $stmt = $this->pdo->query($sql);
+        $sql = "SELECT * FROM users WHERE username = :username OR email = :email LIMIT 1";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([':username' => $username, ':email' => $username]);
         $user = $stmt->fetch();
 
         if ($user && $user['is_active'] == 1 && password_verify($password, $user['password'])) {
+            session_regenerate_id(true);
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['user_username'] = $user['username'];
             $_SESSION['user_email'] = $user['email'];
@@ -30,16 +31,21 @@ class User
 
     public function logout()
     {
-        session_destroy();
         $_SESSION = [];
+        if (ini_get('session.use_cookies')) {
+            $params = session_get_cookie_params();
+            setcookie(session_name(), '', time() - 42000, $params['path'], $params['domain'], $params['secure'], $params['httponly']);
+        }
+        session_destroy();
         return true;
     }
 
     public function getById($id)
     {
         $sql = "SELECT id, username, email, full_name, role, is_active, created_at, last_login, phone 
-                FROM users WHERE id = $id";
-        $stmt = $this->pdo->query($sql);
+                FROM users WHERE id = :id";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([':id' => $id]);
         return $stmt->fetch();
     }
 

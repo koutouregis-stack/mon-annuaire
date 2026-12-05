@@ -160,18 +160,7 @@ INSERT INTO categories (name, slug, description, icon) VALUES
 ('Télécommunications & IT', 'telecommunications-it', 'Internet, téléphonie et services informatiques', 'bi-wifi'),
 ('Banques & Assurance', 'banques-assurance', 'Banques, microfinance et assurances', 'bi-bank');
 
--- ============================================
--- INSERTION DE L'UTILISATEUR ADMIN
--- Mot de passe : admin123 (hashé avec password_hash)
--- ============================================
-INSERT INTO users (username, email, password, full_name, role) 
-VALUES (
-    'admin', 
-    'admin@annuaire.bf', 
-    '$2y$12$QBJSjQhL4pnoTv62Pr0Ka.Pv175zo/31UpBBBXQtxibDBd.X98qKG',
-    'Administrateur',
-    'admin'
-);
+-- Créer le premier administrateur avec create_admin.php en CLI.
 
 -- ============================================
 -- INSERTION DE QUELQUES ENTREPRISES EXEMPLES
