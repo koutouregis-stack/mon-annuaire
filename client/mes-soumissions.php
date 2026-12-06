@@ -107,10 +107,16 @@ $listings = $listing->getByUser($_SESSION['user_id']);
                                             <td><?= getStatusBadge($listing['status']) ?></td>
                                             <td><?= formatDate($listing['created_at']) ?></td>
                                             <td>
-                                                <a href="../fiche.php?slug=<?= $listing['slug'] ?>"
-                                                    class="btn btn-outline-success btn-sm">
-                                                    Voir
-                                                </a>
+                                                <?php if ($listing['status'] === 'active'): ?>
+                                                    <a href="../fiche.php?slug=<?= urlencode($listing['slug']) ?>"
+                                                        class="btn btn-outline-success btn-sm">
+                                                        Voir la fiche
+                                                    </a>
+                                                <?php elseif ($listing['status'] === 'pending'): ?>
+                                                    <span class="text-muted">Visible après validation</span>
+                                                <?php else: ?>
+                                                    <span class="text-muted">Fiche non publiée</span>
+                                                <?php endif; ?>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>

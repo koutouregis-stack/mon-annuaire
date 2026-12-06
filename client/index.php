@@ -169,10 +169,16 @@ foreach ($listings as $l) {
                                             <td><?= getStatusBadge($listing['status']) ?></td>
                                             <td><?= formatDate($listing['created_at']) ?></td>
                                             <td>
-                                                <a href="<?= SITE_URL ?>fiche.php?slug=<?= $listing['slug'] ?>"
-                                                    class="btn btn-outline-success btn-sm">
-                                                    Voir
-                                                </a>
+                                                <?php if ($listing['status'] === 'active'): ?>
+                                                    <a href="<?= SITE_URL ?>fiche.php?slug=<?= urlencode($listing['slug']) ?>"
+                                                        class="btn btn-outline-success btn-sm">
+                                                        Voir la fiche
+                                                    </a>
+                                                <?php elseif ($listing['status'] === 'pending'): ?>
+                                                    <span class="text-muted">Visible après validation</span>
+                                                <?php else: ?>
+                                                    <span class="text-muted">Fiche non publiée</span>
+                                                <?php endif; ?>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
