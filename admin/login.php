@@ -64,17 +64,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
                         <?php endif; ?>
 
-                        <form method="POST" action="">
+                        <form method="POST" action="" autocomplete="off">
                             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
                             <div class="mb-3">
                                 <label for="username" class="form-label">Nom d'utilisateur</label>
                                 <input type="text" class="form-control" id="username" name="username"
-                                    placeholder="admin" required autofocus>
+                                    placeholder="admin" autocomplete="off" required autofocus>
                             </div>
                             <div class="mb-3">
                                 <label for="password" class="form-label">Mot de passe</label>
                                 <input type="password" class="form-control" id="password" name="password"
-                                    placeholder="••••••••" required>
+                                    placeholder="••••••••" autocomplete="off" required>
                             </div>
                             <button type="submit" class="btn btn-success w-100">
                                 <i class="bi bi-box-arrow-in-right"></i> Se connecter
