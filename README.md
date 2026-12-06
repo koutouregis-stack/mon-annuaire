@@ -33,9 +33,11 @@ Avec WAMP, placez le dépôt dans `www\mon-annuaire` et démarrez Apache et MySQ
    ```powershell
    $env:INITIAL_ADMIN_USERNAME = "admin"
    $env:INITIAL_ADMIN_EMAIL = "admin@example.com"
-   $env:INITIAL_ADMIN_PASSWORD = "choisir-un-secret-de-12-caracteres-minimum"
+   $securePassword = Read-Host "Mot de passe admin (12 caractères minimum)" -AsSecureString
+   $env:INITIAL_ADMIN_PASSWORD = (New-Object System.Net.NetworkCredential("", $securePassword)).Password
    php .\create_admin.php
    Remove-Item Env:\INITIAL_ADMIN_USERNAME, Env:\INITIAL_ADMIN_EMAIL, Env:\INITIAL_ADMIN_PASSWORD
+   $securePassword.Dispose()
    ```
 
    Les variables `DB_*` doivent également être disponibles pour le processus PHP CLI ou configurées dans `includes/config.local.php`. Le script refuse les mots de passe de moins de 12 caractères, ne fonctionne pas via HTTP et ne remplace jamais un administrateur existant.
