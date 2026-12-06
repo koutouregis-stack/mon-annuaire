@@ -46,6 +46,14 @@ header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 
+$requestPath = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
+if (preg_match('~/admin(?:/|$)~i', $requestPath)) {
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, private');
+    header('Pragma: no-cache');
+    header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
+    header('Surrogate-Control: no-store');
+}
+
 // --- Initialisation de la session ---
 session_name(SESSION_NAME);
 if (session_status() === PHP_SESSION_NONE) {
